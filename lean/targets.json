@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213757-96BB-KopelNonunitalEntanglementBreakingEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Kopel asks whether the bound in Theorem One can be attained with a nonzero Bloch translation in dimensions at least three.\n\nFor every integer $d\\ge 3$ and every normalized Bloch basis described below, does there exist an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data $(A,c)$ in that basis satisfy $c\\ne 0$ and\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}{2}\\lVert c\\rVert_2^2=(d-1)^2?\n$$",
+          "title": "Nonunital equality in Kopel’s entanglement-breaking norm bound",
+          "value": "The question asks whether the boundary of the norm bound contains a channel with a nonzero Bloch translation in every dimension from three onward."
+        },
+        "zh": {
+          "statement": "Kopel 问，在维数至少为三时，能否以非零的 Bloch 平移达到定理一的界。\n\n对于每个整数 $d\\ge 3$ 和下文所述的每组归一化 Bloch 基，是否存在一个作用于 $M_d(\\mathbb C)$ 的纠缠破坏信道，其在该基下的 Bloch 数据 $(A,c)$ 满足 $c\\ne 0$ 以及\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}{2}\\lVert c\\rVert_2^2=(d-1)^2?\n$$",
+          "title": "Kopel 纠缠破坏信道范数界的非保单位等号情形",
+          "value": "本题询问在三维及以上的每个维数中，范数界的边界上是否存在 Bloch 平移非零的信道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eran Kopel"
+        ],
+        "locator": "Eran Kopel’s manuscript, Section Eight, second open question on page five. The last paragraph of Section Four on page three asks the same question.",
+        "path": "README.md",
+        "prior_credit": "Eran Kopel posed the equality question and proved the norm bound. The TrureTuring dossier for Kopel’s coefficient question gives a channel which always prepares a fixed pure state as an affirmative answer to the equality question. The fixed proof of coefficient optimality computes the Bloch data of this witness.",
+        "revision": "6d170f689afa5cc65a3b4f215436f78057793a80",
+        "sha256": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330"
+      },
+      "state": "preparing",
+      "target_digest": "e17c8e03c88f4b3670aa35123538f07cd344535f10928e3d61d890943ec0f678"
+    }
+  }
 }
