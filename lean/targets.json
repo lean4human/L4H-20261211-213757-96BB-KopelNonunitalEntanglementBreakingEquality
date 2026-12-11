@@ -24,6 +24,30 @@
           "value": "本题询问在三维及以上的每个维数中，范数界的边界上是否存在 Bloch 平移非零的信道。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension three is included and the qubit case lies outside the question. The zero linear part is allowed and the zero translation is excluded.",
+        "correspondence": {
+          "conclusion": "A channel exists whose Bloch translation is nonzero and whose quadratic expression equals the upper bound of Theorem One at its original coefficient.",
+          "correspondence": "The frozen target uses universal dimension and basis quantifiers followed by a channel existential. Its trace-coordinate formulas, positive-semidefinite conditions, norm expressions, and equality implement the frozen manuscript.",
+          "definitions": "Equation One supplies the finite Holevo representation. Section Two supplies the trace-normalized Bloch basis, state expansion, and affine Bloch action. The nuclear norm sums the singular values.",
+          "hypotheses": "The dimension is an integer at least three and the normalized traceless Hermitian basis is arbitrary. The channel is complex linear on the same square complex matrix algebra and has a finite Holevo representation.",
+          "reviewer": "site-review-4qNl3Bc-gomymh0lIOHzePk-MEDPdDl9bgjFNL3_YRU",
+          "scope": "This is the affirmative proposition from question two. Question three considers strict violation at larger coefficients, while Proposition Two supplies unital equality.",
+          "source_statement": "Eran Kopel's paper, page five, Section Eight, question two, asks about equality with nonzero translation from dimension three onward. The same question closes Section Four on page three."
+        },
+        "dependencies": "The mathematical source is Kopel's fixed first arXiv version. The target imports Mathlib. The fixed TrureTuring dossier is credited for the written solution.",
+        "domains": "Natural dimensions from three onward, square complex matrices, real Bloch matrices and vectors, and a finite index set of measurement outcomes.",
+        "evidence": {
+          "audit_sha256": "47f32eb1636bfec2a863c4a216d9e3a04a01e4fb145d7a479555649ca4fbdda7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f745063b2723153f39bf001e82d6679c4cbec55ac5062b2ad59294babb3afa12"
+        },
+        "nonvacuity": "A normalized traceless Hermitian basis exists in each allowed dimension. The fixed dossier records a single-outcome channel preparing a pure state that attains equality.",
+        "preparer": "site-publication-6d170f689afa5cc65a3b4f215436f78057793a80",
+        "reviewer": "site-review-4qNl3Bc-gomymh0lIOHzePk-MEDPdDl9bgjFNL3_YRU",
+        "source_sha256": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330",
+        "target_digest": "e17c8e03c88f4b3670aa35123538f07cd344535f10928e3d61d890943ec0f678"
+      },
       "source": {
         "authors": [
           "Eran Kopel"
@@ -34,7 +58,7 @@
         "revision": "6d170f689afa5cc65a3b4f215436f78057793a80",
         "sha256": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e17c8e03c88f4b3670aa35123538f07cd344535f10928e3d61d890943ec0f678"
     }
   }
