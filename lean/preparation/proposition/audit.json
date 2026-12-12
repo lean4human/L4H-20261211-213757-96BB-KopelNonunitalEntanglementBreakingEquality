@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is included. Dimension two is treated separately by Kopel in Section Four and falls outside the question under review.",
+      "clause": "dimension-and-witness",
+      "conclusion": "Within each dimension and basis the map must satisfy entanglement breaking, nonzero translation, and the original norm equality together.",
+      "definitions": "Natural dimensions starting at three index square complex matrices, and a witness is a complex-linear map on that same matrix space.",
+      "dependencies": "Section Two fixes an arbitrary normalized basis before the construction in Section Three. Section Eight supplies the dimension cutoff.",
+      "hypotheses": "The lower bound starts at dimension three. The trace normalization and basis conditions restrict the universally quantified family.",
+      "nonvacuity": "The traceless Hermitian space has a normalized basis in every allowed dimension, so the family condition is satisfiable.",
+      "quantifiers": "Every integer dimension at least three and every admissible basis are universal. The channel witness is existential inside both quantifiers.",
+      "scope_and_credit": "Kopel posed the second question in Section Eight and stated it in Section Four. The existential scope is the affirmative answer he asks about.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff keeps the index size positive and leaves a nonzero identity component for every allowed dimension.",
+      "clause": "bloch-basis",
+      "conclusion": "The basis identifies the coordinates used for the map and its translation. Cardinality and orthogonality ensure that the family spans the traceless Hermitian space.",
+      "definitions": "The family contains the dimension squared minus one traceless Hermitian matrices. The Kronecker delta appears as a conditional inside the trace equality.",
+      "dependencies": "The normalization comes from Section Two. The state expansion in the manuscript explains the trace-coordinate formulas elaborated in the following clauses.",
+      "hypotheses": "Each matrix is Hermitian and has trace zero. The trace of a product is two on the diagonal and zero off the diagonal.",
+      "nonvacuity": "An orthonormal basis of the finite-dimensional real traceless Hermitian space, scaled by the square root of two, meets these requirements.",
+      "quantifiers": "For each dimension the hypotheses are imposed on every basis element, with trace orthogonality checked for every pair of indices.",
+      "scope_and_credit": "These are Kopel's generalized Bloch coordinates. The admissible family is arbitrary, so the frozen statement does not choose a particular generalized Gell-Mann basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index set cannot give the identity in dimension at least three. A single outcome is permitted, as are positive semidefinite effects of any rank.",
+      "clause": "holevo-channel",
+      "conclusion": "The displayed sum and its Lean transcription use the trace of the effect times the input as a scalar multiplying the output state.",
+      "definitions": "Positive semidefinite effects sum to the identity, and positive semidefinite output matrices have trace one. This is the finite Holevo representation.",
+      "dependencies": "Section One and Equation One give the measure-and-prepare characterization. Extension from states to all complex matrices follows by linearity and spanning.",
+      "hypotheses": "The input and output spaces are the same complex matrix algebra. The map is complex linear, and the finite representation imposes the channel conditions.",
+      "nonvacuity": "The fixed dossier documents a one-outcome measurement with the identity as effect and a fixed pure state as output.",
+      "quantifiers": "For the existential channel there is a finite index set with one measurement effect and one output state per index. The formula holds for every complex matrix.",
+      "scope_and_credit": "The paper cites Horodecki, Shor, and Ruskai for the Holevo characterization. The channel constraints here are those of Kopel's question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension cutoff makes division by the dimension well defined. These formulas allow a vanishing linear part.",
+      "clause": "affine-bloch-coordinates",
+      "conclusion": "The entries in the real matrix and real vector implement the two coordinates of Kopel's affine action, with the factor one half on the linear part only.",
+      "definitions": "The linear coefficient is half the real trace pairing with the channel image of a basis element. Translation pairs the basis element with the image of the maximally mixed state.",
+      "dependencies": "Section Two gives the state expansion and Equation Two. Taking trace pairings under that normalization recovers both entry formulas from the affine action.",
+      "hypotheses": "The affine formulas use the same normalized basis and the same channel for both components. The Holevo conditions ensure preservation of Hermitian inputs.",
+      "nonvacuity": "A state-preparing channel gives zero linear coefficients and can give a nonzero translation, as documented in the fixed dossier.",
+      "quantifiers": "The linear coefficient is defined for every ordered pair of Bloch indices. The translation coefficient is defined for each output index.",
+      "scope_and_credit": "The coefficients express Kopel's Section Two definitions in trace form. Their real parts specify the real coordinate type without altering the Hermitian trace pairing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values are allowed and contribute zero. A zero translation has squared length zero and is excluded by a separate conjunct.",
+      "clause": "norms",
+      "conclusion": "The Lean quantity takes the real value of the square-root trace and squares it in the equality. The Euclidean squared length enters once as a sum.",
+      "definitions": "The trace of the positive square root of the adjoint times the matrix sums its singular values. The translation length is the sum of the entry squares.",
+      "dependencies": "Theorem One uses the nuclear norm and the squared Euclidean length from Section Two. The square-root trace is the standard singular-value expression.",
+      "hypotheses": "The matrix and vector are real and finite-dimensional. The adjoint product is positive semidefinite, including when the linear part vanishes.",
+      "nonvacuity": "Both norms are well defined in each allowed dimension, including for the singular linear part of the recorded constant channel.",
+      "quantifiers": "The nuclear norm is taken on the whole real linear part. The squared Euclidean norm sums over every Bloch component of the same translation.",
+      "scope_and_credit": "The norm convention is Kopel's. Matrix functional calculus provides the norm expression in the frozen Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vector with some zero entries is allowed. The all-zero vector is excluded in every allowed dimension, including dimension three.",
+      "clause": "nonzero-translation",
+      "conclusion": "The vector inequality captures the requested nonunital condition because the Bloch expansion of the image of the normalized identity has nonzero coordinates.",
+      "definitions": "The pointwise translation is a function into the reals. Inequality with the zero function says at least one Bloch coordinate is nonzero.",
+      "dependencies": "Section Four's closing paragraph and item two of Section Eight both require nonzero translation. The affine coordinates are those of Section Two.",
+      "hypotheses": "The nonzero condition concerns the same channel and basis as the norm equality and the finite Holevo conditions.",
+      "nonvacuity": "The pure-state constant channel in the fixed dossier has a translation of positive length in every dimension covered by the question.",
+      "quantifiers": "For each permitted dimension and basis the particular existential channel witness must have a nonzero translation vector.",
+      "scope_and_credit": "Kopel asks for nonzero translation. Section Four's discussion of a possible obstruction motivates that question and does not impose a rank condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient is positive at dimension three and above, and no additional condition on the linear part is imposed by the question.",
+      "clause": "equality-at-theorem-coefficient",
+      "conclusion": "The right-hand side is the square of one less than the dimension. Equality is exactly attainment of the upper bound in Kopel's Theorem One.",
+      "definitions": "The quadratic expression adds the squared nuclear norm to the squared Euclidean translation length weighted by half the dimension times its predecessor.",
+      "dependencies": "The equality uses the bound in Section Three, Theorem One. Section Four and Section Eight, item two, supply the nonzero-translation question.",
+      "hypotheses": "The equality uses the same entanglement-breaking channel with nonzero translation. The dimension is cast to the reals before evaluating the coefficients.",
+      "nonvacuity": "The fixed dossier's written answer identifies a constant pure-state channel on the boundary with positive translation length.",
+      "quantifiers": "The equality is required from one channel per allowed dimension and basis, with the coefficient determined by that dimension.",
+      "scope_and_credit": "The original question and upper bound are Kopel's. TrureTuring gives the affirmative written answer. Its public coefficient-optimality declaration has the strict-violation conclusion of item three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f745063b2723153f39bf001e82d6679c4cbec55ac5062b2ad59294babb3afa12",
+  "repository": "lean4human/L4H-20261211-213757-96BB-KopelNonunitalEntanglementBreakingEquality",
+  "reviewer_operation": "site-review-4qNl3Bc-gomymh0lIOHzePk-MEDPdDl9bgjFNL3_YRU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the full second open question of Section Eight and its restatement at the end of Section Four. The dimensions and arbitrary normalized basis are universal, and the same existential channel meets the finite Holevo conditions, nonzero Bloch translation, and the norm equality at Theorem One's coefficient. The written answer is credited separately from the formal strict-violation result for question three.",
+  "source_digest": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330",
+  "target_id": "proposition"
+}

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Kopel asks whether the bound in Theorem One can be attained with a nonzero Bloch translation in dimensions at least three.\n\nFor every integer $d\\ge 3$ and every normalized Bloch basis described below, does there exist an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data $(A,c)$ in that basis satisfy $c\\ne 0$ and",
+      "id": "dimension-and-witness",
+      "lean_fragment": "  ∀ d : ℕ, 3 ≤ d → ∀ lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,\n    ((∀ i, (lam i).IsHermitian) ∧ (∀ i, (lam i).trace = 0) ∧\n      (∀ i j, (lam i * lam j).trace = if i = j then 2 else 0)) →\n    ∃ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Bloch basis consists of $d^2-1$ traceless Hermitian matrices $\\lambda_i\\in M_d(\\mathbb C)$ with $\\operatorname{Tr}(\\lambda_i\\lambda_j)=2\\delta_{ij}$. A state with Bloch vector $r$ has the form $\\rho=I/d+\\frac12\\sum_i r_i\\lambda_i$, where $I$ is the identity matrix.",
+      "id": "bloch-basis",
+      "lean_fragment": "  ∀ d : ℕ, 3 ≤ d → ∀ lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,\n    ((∀ i, (lam i).IsHermitian) ∧ (∀ i, (lam i).trace = 0) ∧\n      (∀ i j, (lam i * lam j).trace = if i = j then 2 else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex-linear map $\\Phi$ from $M_d(\\mathbb C)$ to itself is entanglement breaking if and only if it admits a finite Holevo representation\n$$\n\\Phi(X)=\\sum_a\\operatorname{Tr}(E_aX)\\sigma_a\\qquad(X\\in M_d(\\mathbb C)),\n$$\nwhere $\\sum_a E_a=I$ and, for every $a$, $E_a\\succeq 0$, $\\sigma_a\\succeq 0$, and $\\operatorname{Tr}(\\sigma_a)=1$.",
+      "id": "holevo-channel",
+      "lean_fragment": "    ∃ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ,\n      let A : Matrix (Fin (d ^ 2 - 1)) (Fin (d ^ 2 - 1)) ℝ :=\n        fun i j => (1 / 2 : ℝ) * (lam i * Φ (lam j)).trace.re\n      let c : Fin (d ^ 2 - 1) → ℝ :=\n        fun i => (lam i * Φ ((1 / (d : ℂ)) • (1 : Matrix (Fin d) (Fin d) ℂ))).trace.re\n      let nuclearNorm : ℝ :=\n        open MatrixOrder in\n        RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n      (∃ (k : ℕ) (E σ : Fin k → Matrix (Fin d) (Fin d) ℂ),\n        (∀ a, (E a).PosSemidef) ∧ (∑ a, E a) = 1 ∧\n          (∀ a, (σ a).PosSemidef ∧ (σ a).trace = 1) ∧\n          (∀ X, Φ X = ∑ a, (E a * X).trace • σ a)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The affine action on Bloch vectors is $r\\mapsto Ar+c$, with a real matrix $A$ and a real vector $c$ given by\n$$\nA_{ij}=\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\lambda_i\\Phi(\\lambda_j)\\bigr),\n\\qquad\nc_i=\\operatorname{Re}\\operatorname{Tr}\\!\\bigl(\\lambda_i\\Phi(I/d)\\bigr).\n$$",
+      "id": "affine-bloch-coordinates",
+      "lean_fragment": "      let A : Matrix (Fin (d ^ 2 - 1)) (Fin (d ^ 2 - 1)) ℝ :=\n        fun i j => (1 / 2 : ℝ) * (lam i * Φ (lam j)).trace.re\n      let c : Fin (d ^ 2 - 1) → ℝ :=\n        fun i => (lam i * Φ ((1 / (d : ℂ)) • (1 : Matrix (Fin d) (Fin d) ℂ))).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The nuclear norm $\\lVert A\\rVert_*$ is the sum of the singular values of $A$, and $\\lVert c\\rVert_2^2=\\sum_i c_i^2$.",
+      "id": "norms",
+      "lean_fragment": "      let nuclearNorm : ℝ :=\n        open MatrixOrder in\n        RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n      (∃ (k : ℕ) (E σ : Fin k → Matrix (Fin d) (Fin d) ℂ),\n        (∀ a, (E a).PosSemidef) ∧ (∑ a, E a) = 1 ∧\n          (∀ a, (σ a).PosSemidef ∧ (σ a).trace = 1) ∧\n          (∀ X, Φ X = ∑ a, (E a * X).trace • σ a)) ∧\n        c ≠ 0 ∧\n          nuclearNorm ^ 2 + ((d : ℝ) * ((d : ℝ) - 1) / 2) * (∑ i, c i ^ 2) =\n            ((d : ℝ) - 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kopel asks whether the bound in Theorem One can be attained with a nonzero Bloch translation in dimensions at least three.\n\nFor every integer $d\\ge 3$ and every normalized Bloch basis described below, does there exist an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data $(A,c)$ in that basis satisfy $c\\ne 0$ and",
+      "id": "nonzero-translation",
+      "lean_fragment": "          (∀ X, Φ X = ∑ a, (E a * X).trace • σ a)) ∧\n        c ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $d\\ge 3$ and every normalized Bloch basis described below, does there exist an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data $(A,c)$ in that basis satisfy $c\\ne 0$ and\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}{2}\\lVert c\\rVert_2^2=(d-1)^2?\n$$",
+      "id": "equality-at-theorem-coefficient",
+      "lean_fragment": "        c ≠ 0 ∧\n          nuclearNorm ^ 2 + ((d : ℝ) * ((d : ℝ) - 1) / 2) * (∑ i, c i ^ 2) =\n            ((d : ℝ) - 1) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d170f689afa5cc65a3b4f215436f78057793a80",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes the normalization of the Bloch basis, spells out the finite measure-and-prepare representation, and asks for a channel attaining equality at the original coefficient with nonzero translation.",
+      "credit": "Eran Kopel proved the upper bound and posed the equality question. The TrureTuring dossier answers it affirmatively with a channel that always prepares a fixed pure state. The separate Lean result establishes optimality of the coefficient.",
+      "motivation": "Kopel asks whether a channel with nonzero Bloch translation can attain his entanglement-breaking norm bound in every dimension starting at three.",
+      "statement": "Kopel asks whether the bound in Theorem One can be attained with a nonzero Bloch translation in dimensions at least three.\n\nFor every integer $d\\ge 3$ and every normalized Bloch basis described below, does there exist an entanglement-breaking channel on $M_d(\\mathbb C)$ whose Bloch data $(A,c)$ in that basis satisfy $c\\ne 0$ and\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}{2}\\lVert c\\rVert_2^2=(d-1)^2?\n$$",
+      "title": "Nonunital equality in Kopel’s entanglement-breaking norm bound"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确 Bloch 基的归一化，并以有限测量与制备的方式刻画纠缠破坏信道，要求存在一个平移非零且在原系数处达到等号的信道。",
+      "credit": "Eran Kopel 证明范数上界并提出等号问题。TrureTuring 档案用总是制备同一纯态的信道给出肯定答案。同档案登记的 Lean 声明证明系数最优性。",
+      "motivation": "Kopel 询问在三维及以上的每个维数中，平移非零的纠缠破坏信道能否达到其范数上界。",
+      "statement": "Kopel 问，在维数至少为三时，能否以非零的 Bloch 平移达到定理一的界。\n\n对于每个整数 $d\\ge 3$ 和下文所述的每组归一化 Bloch 基，是否存在一个作用于 $M_d(\\mathbb C)$ 的纠缠破坏信道，其在该基下的 Bloch 数据 $(A,c)$ 满足 $c\\ne 0$ 以及\n$$\n\\lVert A\\rVert_*^2+\\frac{d(d-1)}{2}\\lVert c\\rVert_2^2=(d-1)^2?\n$$",
+      "title": "Kopel 纠缠破坏信道范数界的非保单位等号情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213757-96BB-KopelNonunitalEntanglementBreakingEquality",
+  "review_scope": {
+    "boundary_cases": "Dimension three is included and the qubit case lies outside the question. The zero linear part is allowed and the zero translation is excluded.",
+    "correspondence": {
+      "conclusion": "A channel exists whose Bloch translation is nonzero and whose quadratic expression equals the upper bound of Theorem One at its original coefficient.",
+      "correspondence": "The frozen target uses universal dimension and basis quantifiers followed by a channel existential. Its trace-coordinate formulas, positive-semidefinite conditions, norm expressions, and equality implement the frozen manuscript.",
+      "definitions": "Equation One supplies the finite Holevo representation. Section Two supplies the trace-normalized Bloch basis, state expansion, and affine Bloch action. The nuclear norm sums the singular values.",
+      "hypotheses": "The dimension is an integer at least three and the normalized traceless Hermitian basis is arbitrary. The channel is complex linear on the same square complex matrix algebra and has a finite Holevo representation.",
+      "reviewer": "site-review-4qNl3Bc-gomymh0lIOHzePk-MEDPdDl9bgjFNL3_YRU",
+      "scope": "This is the affirmative proposition from question two. Question three considers strict violation at larger coefficients, while Proposition Two supplies unital equality.",
+      "source_statement": "Eran Kopel's paper, page five, Section Eight, question two, asks about equality with nonzero translation from dimension three onward. The same question closes Section Four on page three."
+    },
+    "dependencies": "The mathematical source is Kopel's fixed first arXiv version. The target imports Mathlib. The fixed TrureTuring dossier is credited for the written solution.",
+    "domains": "Natural dimensions from three onward, square complex matrices, real Bloch matrices and vectors, and a finite index set of measurement outcomes.",
+    "nonvacuity": "A normalized traceless Hermitian basis exists in each allowed dimension. The fixed dossier records a single-outcome channel preparing a pure state that attains equality.",
+    "preparer": "site-publication-6d170f689afa5cc65a3b4f215436f78057793a80",
+    "reviewer": "site-review-4qNl3Bc-gomymh0lIOHzePk-MEDPdDl9bgjFNL3_YRU",
+    "source_sha256": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330",
+    "target_digest": "e17c8e03c88f4b3670aa35123538f07cd344535f10928e3d61d890943ec0f678"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eran Kopel"
+    ],
+    "locator": "Eran Kopel’s manuscript, Section Eight, second open question on page five. The last paragraph of Section Four on page three asks the same question.",
+    "path": "README.md",
+    "prior_credit": "Eran Kopel posed the equality question and proved the norm bound. The TrureTuring dossier for Kopel’s coefficient question gives a channel which always prepares a fixed pure state as an affirmative answer to the equality question. The fixed proof of coefficient optimality computes the Bloch data of this witness.",
+    "revision": "6d170f689afa5cc65a3b4f215436f78057793a80",
+    "sha256": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330"
+  },
+  "source_digest": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330",
+  "sources": {
+    "README.md": {
+      "sha256": "c3432464e0a23b55c9d451c12173a23120dbe517ada39fcbf7fb8b47e11a9330"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 ≤ d → ∀ lam : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,\n    ((∀ i, (lam i).IsHermitian) ∧ (∀ i, (lam i).trace = 0) ∧\n      (∀ i j, (lam i * lam j).trace = if i = j then 2 else 0)) →\n    ∃ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ,\n      let A : Matrix (Fin (d ^ 2 - 1)) (Fin (d ^ 2 - 1)) ℝ :=\n        fun i j => (1 / 2 : ℝ) * (lam i * Φ (lam j)).trace.re\n      let c : Fin (d ^ 2 - 1) → ℝ :=\n        fun i => (lam i * Φ ((1 / (d : ℂ)) • (1 : Matrix (Fin d) (Fin d) ℂ))).trace.re\n      let nuclearNorm : ℝ :=\n        open MatrixOrder in\n        RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n      (∃ (k : ℕ) (E σ : Fin k → Matrix (Fin d) (Fin d) ℂ),\n        (∀ a, (E a).PosSemidef) ∧ (∑ a, E a) = 1 ∧\n          (∀ a, (σ a).PosSemidef ∧ (σ a).trace = 1) ∧\n          (∀ X, Φ X = ∑ a, (E a * X).trace • σ a)) ∧\n        c ≠ 0 ∧\n          nuclearNorm ^ 2 + ((d : ℝ) * ((d : ℝ) - 1) / 2) * (∑ i, c i ^ 2) =\n            ((d : ℝ) - 1) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "e17c8e03c88f4b3670aa35123538f07cd344535f10928e3d61d890943ec0f678"
+  },
+  "target_id": "proposition"
+}
